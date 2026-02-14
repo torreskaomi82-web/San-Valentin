@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Quieres ser mi San Valentín?</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .pantalla {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      background-size: cover;
+      background-position: center;
+      transition: background 0.8s ease-in-out;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      background: rgba(0,0,0,0.4);
+      padding: 20px;
+      border-radius: 20px;
+      margin-bottom: 30px;
+    }
+
+    .botones {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .si { background: #ff4f81; color: white; }
+    .no { background: #444; color: white; }
+    .sorpresa { background: #ff85a2; color: white; }
+    .convencer { background: #ffb347; color: white; }
+  </style>
+</head>
+<body>
+
+  <div class="pantalla" id="pantalla" style="background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba');">
+    <h1 id="mensaje">¿Quieres ser mi San Valentín? 💗<br>(No te preocupes, no te dejaré ir si dices que sí 😊)</h1>
+    <div class="botones" id="botones">
+      <button class="si" onclick="respuestaSi()">Sí 💗</button>
+      <button class="no" id="btnNo" onmouseover="moverNo()" ontouchstart="moverNo()" onclick="moverNo()">No 😅</button>
+    </div>
+  </div>
+
+  <script>
+    function iniciarMusica() {
+      const musica = document.getElementById('musica');
+      musica.play();
+    }
+
+    document.addEventListener('click', iniciarMusica, { once: true });
+
+    function respuestaSi() {
+      const pantalla = document.getElementById('pantalla');
+      const mensaje = document.getElementById('mensaje');
+      const botones = document.getElementById('botones');
+
+      pantalla.style.backgroundImage = "url('https://images.unsplash.com/photo-1518199266791-5375a83190b7')";
+      mensaje.innerHTML = "Sabía que dirías que sí. 💗✨<br>Te preparé algo especial para nosotros.";
+      botones.innerHTML = '<button class="sorpresa" onclick="mostrarSorpresa()">Ver sorpresa 💗</button>';
+    }
+
+    function mostrarSorpresa() {
+      const pantalla = document.getElementById('pantalla');
+      pantalla.innerHTML = `
+        <div style="background: rgba(0,0,0,0.6); padding:30px; border-radius:25px; max-width:600px;">
+          <h1>💌 Para ti, Alexander 💌</h1>
+          <p style="margin-top:20px; font-size:18px; line-height:1.8;">
+          Alexander… 💗
+          
+          Desde que llegaste a mi vida, algo dentro de mí cambió para siempre.
+          No fue algo pequeño, fue profundo… como si mi corazón hubiera estado
+          esperando encontrarte sin saberlo.
+          
+          Tu voz, tu forma de mirar, tu manera de existir en mi mundo…
+          todo en ti despierta en mí sentimientos que no sabía que podían
+          sentirse tan intensos.
+          
+          Contigo no quiero algo pasajero.
+          Quiero momentos eternos.
+          Quiero abrazos que detengan el tiempo.
+          Quiero mirarte y sentir que estoy exactamente donde debo estar.
+          
+          Gracias por aceptar ser mi San Valentín.
+          Pero más que eso… gracias por ser tú.
+          
+          Si el amor tuviera un nombre, para mí sería el tuyo: Alexander.
+          Y si pudiera elegir mil veces, te elegiría siempre a ti. 💕✨
+          </p>
+          <br>
+          <p style="font-size:20px;">Con todo mi corazón 💗</p>
+        </div>
+      `;
+    }
+
+    function moverNo() {
+      const botonNo = document.getElementById('btnNo');
+      const pantalla = document.getElementById('pantalla');
+
+      // Asegurar que el contenedor permita movimiento
+      pantalla.style.position = 'relative';
+      pantalla.style.overflow = 'visible';
+
+      const ancho = pantalla.clientWidth - botonNo.offsetWidth;
+      const alto = pantalla.clientHeight - botonNo.offsetHeight;
+
+      const nuevaX = Math.random() * ancho;
+      const nuevaY = Math.random() * alto;
+
+      botonNo.style.position = 'absolute';
+      botonNo.style.left = nuevaX + 'px';
+      botonNo.style.top = nuevaY + 'px';
+    }
+
+    function convencer() {
+      const mensaje = document.getElementById('mensaje');
+      mensaje.innerHTML = "Sabía que no podrías resistirte, Alexander 😌💗<br><br>Porque cuando dos corazones están destinados… siempre encuentran el camino de regreso. 💞✨";
+    }
+  </script>
+
+  
+  <!-- Música romántica de fondo -->
+  <audio id="musica" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Animación de corazones flotando -->
+  <div class="corazones"></div>
+
+  <style>
+    .corazones {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .corazon {
+      position: absolute;
+      color: #ff4f81;
+      font-size: 20px;
+      animation: flotar 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes flotar {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+
+  <script>
+    // Crear corazones dinámicamente
+    function crearCorazon() {
+      const corazon = document.createElement('div');
+      corazon.classList.add('corazon');
+      corazon.innerHTML = '💗';
+      corazon.style.left = Math.random() * 100 + 'vw';
+      corazon.style.fontSize = (Math.random() * 20 + 15) + 'px';
+      corazon.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      document.querySelector('.corazones').appendChild(corazon);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 6000);
+    }
+
+    setInterval(crearCorazon, 300);
+  </script>
+
+</body>
+</html>
